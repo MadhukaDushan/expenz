@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:expenze/screens/onBoarding_screens.dart';
 import 'package:flutter/material.dart';
 
 void main(){
@@ -17,18 +17,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         fontFamily: "Inter",
       ),
-      home: Scaffold(
-        body: Center(
-          child: Text(
-            "Hello Flutter",
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w300
-            ),
-          ),
-        ),
-      ),
-
-    );
+      home: OnboardingScreen(),
+          );
   }
 }
