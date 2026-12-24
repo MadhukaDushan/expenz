@@ -37,7 +37,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   onPageChanged: (index){
                     setState(() {
                       showDetailsPage = index == 3;
-                      print(showDetailsPage);
                     });
                   },
                   children: [
