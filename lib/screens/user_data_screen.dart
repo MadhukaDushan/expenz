@@ -1,5 +1,7 @@
 import 'package:expenze/constans/colors.dart';
 import 'package:expenze/constans/constans.dart';
+import 'package:expenze/screens/main_screen.dart';
+import 'package:expenze/services/user_services.dart';
 import 'package:expenze/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 
@@ -148,7 +150,7 @@ class _UserDataScreenState extends State<UserDataScreen> {
                         const SizedBox(height: 30,),
                         //submit button
                         GestureDetector(
-                          onTap: (){
+                          onTap: () async{
                             if (_formKey.currentState!.validate()){
                               //form is valid, process data
                               String userName = _usernameController.text;
@@ -157,7 +159,22 @@ class _UserDataScreenState extends State<UserDataScreen> {
                               String confirmPassword = _confirmPasswordController.text;
 
 
-                              print("$userName, $email, $password, $confirmPassword");
+                              //save the name the,user names and email in the  device storage
+                              await UserServices.storeUserDetails(
+                                  userName: userName,
+                                  email: email,
+                                  password: password,
+                                  confirmPassword: confirmPassword,
+                                  context: context
+                              );
+
+                              //naigate to the main screen
+                              if (context.mounted) {
+                                Navigator.push(context, MaterialPageRoute(builder: (context){
+                                return const MainScreen();
+                              }));
+                              }
+
 
                             }
 

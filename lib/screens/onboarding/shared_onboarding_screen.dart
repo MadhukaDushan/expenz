@@ -20,8 +20,8 @@ class SharedOnboardingScreen extends StatelessWidget {
       children: [
         Image.asset(imagePath, width: 300,fit: BoxFit.cover,),
         const SizedBox(height: 20,),
-        Text(title, style: TextStyle(fontSize: 28, fontWeight: FontWeight.w500),),
-        Text(description, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500,color: kGrey),)
+        Text(title, style: TextStyle(fontSize: 28, fontWeight: FontWeight.w500),textAlign: TextAlign.center,),
+        Text(description, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500,color: kGrey),textAlign: TextAlign.center,)
 
       ],
     );
