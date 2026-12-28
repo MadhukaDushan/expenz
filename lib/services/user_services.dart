@@ -54,4 +54,14 @@ class UserServices {
     return userName != null;
 
   }
+  //get the username and the email
+static Future<Map < String, String>> getUserData () async{
+    //create and instance for shared reference
+  SharedPreferences pref = await SharedPreferences.getInstance();
+  String? userName = pref.getString("username");
+  String? email = pref.getString("email");
+
+  return {"userName": userName!, "email": email!};
+
+}
 }
