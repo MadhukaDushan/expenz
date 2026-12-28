@@ -31,7 +31,6 @@ class MyApp extends StatelessWidget {
                 fontFamily: "Inter",
               ),
               home: Wrapper(showMainScreen: hasUserName,
-
               )
             );
           }
