@@ -16,16 +16,16 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
 
   //current page index
-  int _currentPageIndex = 0;
+  int _currentPageIndex = 0; // you should change
 
   @override
   Widget build(BuildContext context) {
 
     //screen list
     final List<Widget> pages = [
+      AddNewScreen(),
       HomeScreen(),
       TransactionScreen(),
-      AddNewScreen(),
       BudgetScreen(),
       ProfileScreen()
     ];
