@@ -316,7 +316,7 @@ class _AddNewScreenState extends State<AddNewScreen> {
                             ),
                             const SizedBox(height: 20,),
                             GestureDetector(
-                              onTap: (){},
+                              onTap: (){}, // save all data in shared preference
                               child: CustomButton(
                                   buttonName: "Add",
                                   buttonColor: _selectedMethod == 0 ? kRed : kGreen
