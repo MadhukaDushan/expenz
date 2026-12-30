@@ -2,6 +2,8 @@ import 'package:expenze/constans/colors.dart';
 import 'package:expenze/constans/constans.dart';
 import 'package:expenze/models/expense_model.dart';
 import 'package:expenze/models/income_model.dart';
+import 'package:expenze/widgets/custom_button.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AddNewScreen extends StatefulWidget {
@@ -17,6 +19,10 @@ class _AddNewScreenState extends State<AddNewScreen> {
   int _selectedMethod = 0;
   ExpenseCategory _expenseCategory = ExpenseCategory.health;
   IncomeCategory _incomeCategory = IncomeCategory.salary;
+
+  //make variables for grabbing date and time
+  DateTime _selectedDate = DateTime.now();
+  DateTime _selectedTime = DateTime.now();
 
   //text-editing controllers
   final TextEditingController _titleController = TextEditingController();
@@ -208,7 +214,112 @@ class _AddNewScreenState extends State<AddNewScreen> {
                                   border: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(100)
                                   ),
-                                  contentPadding: const EdgeInsets.symmetric(vertical: kDefaultPadding, horizontal: 20)
+                                  contentPadding: const EdgeInsets.symmetric(vertical: kDefaultPadding, horizontal: 20),
+                              ),
+                            ),
+                            const SizedBox(height: 20,),
+                            // add date piker
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                GestureDetector(
+                                  onTap: (){
+                                    showDatePicker(
+                                      context: context,
+                                      firstDate: DateTime(2020),
+                                      lastDate: DateTime(2028),
+                                      initialDate: DateTime.now(),
+                                    ).then(((value){
+                                        if (value != null){
+                                          setState(() {
+                                            _selectedDate = value;
+                                            print(_selectedDate);
+                                          });
+                                    }
+                                    }
+                                    ));
+                                  },// methode for tab date picker
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      color: kMainColor,
+                                      borderRadius: BorderRadius.circular(100)
+                                    ),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: 10,
+                                        horizontal: 15
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          const Icon(Icons.calendar_month_outlined,color: kWhite,),
+                                          const SizedBox(width: 10),
+                                          Text("Select Date", style: TextStyle(fontSize: 16,color: kWhite,fontWeight: FontWeight.w500),)
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                Text(DateFormat.yMMMd().format(_selectedDate),style: const TextStyle(fontSize: 16,fontWeight: FontWeight.w400, color: kGrey),)
+                              ],
+                            ),
+                            const SizedBox(height: 20,),
+                            // add time piker
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                GestureDetector(
+                                  onTap: (){
+                                    showTimePicker(
+                                        context: context,
+                                        initialTime: TimeOfDay.now()
+                                    ).then((value) {
+                                      setState(() {
+                                        if(value != null){
+                                          _selectedTime = DateTime(
+                                            _selectedDate.year,
+                                            _selectedDate.month,
+                                            _selectedDate.day,
+                                            value.hour,
+                                            value.minute,
+                                          ) ;
+                                        }
+                                      });
+                                    });
+                                  },// methode for tab date picker
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                        color: kYellow,
+                                        borderRadius: BorderRadius.circular(100)
+                                    ),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 10,
+                                          horizontal: 15
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          const Icon(Icons.timer_outlined,color: kWhite,),
+                                          const SizedBox(width: 10),
+                                          Text("Select Time", style: const TextStyle(fontSize: 16,color: kWhite,fontWeight: FontWeight.w500),)
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                Text(DateFormat.jm().format(_selectedTime),style: const TextStyle(fontSize: 16,fontWeight: FontWeight.w400, color: kGrey),)
+                              ],
+                            ),
+                            const SizedBox(height: 20,),
+                            Divider(
+                              color: kLightGrey,
+                              thickness: 5,
+                            ),
+                            const SizedBox(height: 20,),
+                            GestureDetector(
+                              onTap: (){},
+                              child: CustomButton(
+                                  buttonName: "Add",
+                                  buttonColor: _selectedMethod == 0 ? kRed : kGreen
                               ),
                             )
 
